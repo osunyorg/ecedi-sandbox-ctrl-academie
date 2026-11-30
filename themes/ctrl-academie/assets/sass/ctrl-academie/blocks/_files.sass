@@ -11,6 +11,10 @@
         margin-bottom: 0
 
     .files--grid
-      justify-items: end
-      > :last-child
-        grid-column-end: -1
+      .block-call_to_action--no_background + &
+        @include media-breakpoint-up(xl)
+          margin-left: $spacing-6
+      .block-features + &
+        justify-items: end
+        > :last-child
+          grid-column-end: -1

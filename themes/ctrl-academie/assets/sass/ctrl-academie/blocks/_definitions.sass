@@ -18,5 +18,7 @@
   details
     summary
       padding-block: pxToRem(20)
-      //color: var(--color-accent)
       font-weight: 800
+      &[aria-expanded=true]
+        color: var(--color-accent)
+        border-color: currentColor

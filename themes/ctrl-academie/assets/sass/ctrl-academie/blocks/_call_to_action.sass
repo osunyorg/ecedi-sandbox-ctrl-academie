@@ -18,8 +18,6 @@
         content: none
     .description
       p
-        @include title-arrow
-          background: url('/assets/images/arrow-accent.svg') no-repeat center
 
   // Accent in container variation
   &.block-call_to_action--accent_background.block-class-in-container
@@ -50,6 +48,8 @@
         @include media-breakpoint-down(desktop)
           order: 2
           margin-block: $spacing-3 0
+        @include media-breakpoint-up(desktop)
+          grid-column: 7/11 !important
         img
           width: unset // Avoid force width 100%
       .description

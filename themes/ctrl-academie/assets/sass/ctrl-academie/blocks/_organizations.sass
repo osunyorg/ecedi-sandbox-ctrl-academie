@@ -4,8 +4,12 @@
 ////
 
 .block.block-organizations
+  &.block-organizations--grid,
   &.block-organizations--carousel
+    .organization
+      @extend %all-click
     .media.media--logo
       padding: 0
-    .organization-title
-      @include visually-hidden
+    //.organization-title
+    //  a
+    //    @include visually-hidden
