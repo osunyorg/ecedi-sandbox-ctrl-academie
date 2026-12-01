@@ -12,9 +12,15 @@ header#document-header
         transform: translateY(-#{$header-logo-height-desktop})
 
   .logo
+    background-color: var(--color-accent)
+    border-radius: 0 0 pxToRem(32) 0
     position: absolute
     top: 0
     left: 0
+    img
+      width: 100%
+      height: 100%
+      object-fit: contain
 
   .primary-menu
     > .container
@@ -47,3 +53,14 @@ header#document-header
           padding: pxToRem(9) pxToRem(16) !important
           min-width: unset
 
+
+  &:not(.is-sticky)
+    .logo
+      aspect-ratio: 1/1
+
+  &.is-sticky
+    .logo
+      height: pxToRem(60)
+    .header-button,
+    .menu
+      display: none
