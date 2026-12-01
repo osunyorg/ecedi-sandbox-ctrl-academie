@@ -17,3 +17,9 @@
     background-size: contain
     flex-shrink: 0
     @content
+
+@mixin force-full-width()
+  width: calc(100vw)
+  position: relative
+  left: 50%
+  transform: translateX(-50%)

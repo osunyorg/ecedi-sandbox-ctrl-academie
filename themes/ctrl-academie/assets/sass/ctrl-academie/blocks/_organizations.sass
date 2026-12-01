@@ -6,10 +6,22 @@
 .block.block-organizations
   &.block-organizations--grid,
   &.block-organizations--carousel
+    .block-content
+      --grid-gutter: 1rem
+      --column-width: calc( (var(--grid-width) - var(--grid-gutter) * 13) / 12) // update for --grid-gutter value change
+
     .organization
-      @extend %all-click
-    .media.media--logo
-      padding: 0
-    //.organization-title
-    //  a
-    //    @include visually-hidden
+      &:has(a)
+        @extend %all-click
+        &:hover
+          picture
+            transform: scale(1.1)
+      .media
+        border-radius: 0 0 #{pxToRem(20)} 0
+        picture
+          aspect-ratio: 190/100
+          transition: transform $default-duration
+
+  .organization-title
+    &:not(:has(> a))
+      @include visually-hidden
