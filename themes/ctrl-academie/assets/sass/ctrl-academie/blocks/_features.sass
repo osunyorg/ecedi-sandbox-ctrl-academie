@@ -5,14 +5,48 @@
 
 .block-features
   &.block-features--grid
-    .features
-      gap: pxToRem(2) !important
-      .feature
-        background-color: #F4EBF7
-        padding: $spacing-3
-        border-bottom-right-radius: pxToRem(30)
-        &-content
-          .name
-            color: var(--color-accent)
-        &-description
-          @extend .rich-text
+    &.block-class-hp-sticky
+      .block-content
+        @include in-page-without-sidebar
+          display: grid
+          gap: pxToRem(110)
+          grid-template-columns: 42fr 74fr
+      .top
+        @include in-page-without-sidebar
+          width: unset
+        .block-title
+          @include in-page-without-sidebar
+            position: sticky
+            top: 2rem
+      .features
+        @include in-page-without-sidebar
+          display: flex
+          flex-direction: column
+          gap: $spacing-4
+        > li + li
+          @include media-breakpoint-down(desktop)
+          margin-top: $spacing-3
+
+    .feature-content
+      .name
+        display: inline-block
+        position: relative
+        color: var(--color-accent)
+        padding: pxToRem(20) pxToRem(30)
+        background-color: var(--color-background-alt)
+        z-index: 1
+        border-radius: var(--radius-a)
+
+    .feature-description
+      @extend .rich-text
+      border: 1px solid var(--color-accent)
+      padding: pxToRem(50) pxToRem(30) pxToRem(30)
+      border-radius: var(--radius-a)
+      margin-top: pxToRem(-30) !important
+      margin-left: pxToRem(30)
+      ul
+        display: flex
+        flex-wrap: wrap
+        gap: pxToRem(6) pxToRem(24)
+      li
+        margin-top: 0 !important
