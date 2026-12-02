@@ -3,10 +3,32 @@
 /// @file Configuration - Blocks.
 ////
 
-// BUTTONS - Call to Action avec fond accentué
-$block-call-to-action-accent-button-background: #000
-$block-call-to-action-accent-button-color: #fff
-$block-call-to-action-accent-button-border: 1px solid #000
-$block-call-to-action-accent-button-hover-background: #fff
-$block-call-to-action-accent-button-hover-color: #000
-$block-call-to-action-accent-button-hover-border: 1px solid #fff
+// BASE
+// Upper desktop breakpoint without sidebar
+$block-space-y-desktop: pxToRem(100)
+$heading-margin-top-desktop: pxToRem(100)
+
+// CALL TO ACTION
+$block-call-to-action-accent-button-background: $color-accent
+$block-call-to-action-accent-button-color: $color-background
+$block-call-to-action-accent-button-border: 1px solid $color-background
+$block-call-to-action-accent-button-hover-background: $color-background
+$block-call-to-action-accent-button-hover-color: $color-accent
+
+// KEY FIGURES
+$block-key_figures-unit-font-weight: 600
+$block-key_figures-number-font-weight: $block-key_figures-unit-font-weight
+$block-key_figures-image-max-width-desktop: pxToRem(50)
+$block-key_figures-image-max-width: pxToRem(40)
+
+$block-key_figures-font-size: pxToRem(18)
+$block-key_figures-font-size-desktop: $block-key_figures-font-size
+$block-key_figures-font-size-lg: pxToRem(22)
+$block-key_figures-font-size-xl: $block-key_figures-font-size-lg
+$block-key_figures-font-size-xxl: $block-key_figures-font-size-lg
+
+$block-key_figures-number-font-size: pxToRem(35)
+$block-key_figures-number-font-size-desktop: $block-key_figures-number-font-size
+$block-key_figures-number-font-size-lg: pxToRem(50)
+$block-key_figures-number-font-size-xl: $block-key_figures-number-font-size-lg
+$block-key_figures-number-font-size-xxl: $block-key_figures-number-font-size-lg

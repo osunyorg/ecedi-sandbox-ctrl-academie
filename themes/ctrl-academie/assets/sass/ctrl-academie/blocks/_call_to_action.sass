@@ -4,34 +4,61 @@
 ////
 
 .block-call_to_action
-  border-bottom-right-radius: pxToRem(30)
-  // todo
-  //background-color: $color-secondary !important
-  @include media-breakpoint-up(xl)
-    max-width: columns(9)
-    margin-inline: auto
+  @include in-page-with-or-without-sidebar
+    .block-title
+      @include h2
 
+  // Accent variation
   &.block-call_to_action--accent_background
-    margin-bottom: var(--block-space-y) !important
+    .block-title
+      color: inherit
+      font-size: var(--h3-size) !important
+      line-height: var(--h3-line-height) !important
+      &::before
+        content: none
+    .description
+      p
 
-  .block-title
-    font-size: var(--h2-size) !important
-    font-weight: 800 !important
-    text-transform: none !important
-    color: var(--color-white, #ffffff)
-    display: flex
-    align-items: center
-    gap: pxToRem(12)
-    &::before
-      content: ''
-      display: inline-block
-      width: pxToRem(31)
-      height: pxToRem(31)
-      background: url('/assets/images/arrow.svg') no-repeat center
-      background-size: contain
-      flex-shrink: 0
-  .description
-    p, a
-      font-size: var(--body-size) !important
-      font-weight: 400 !important
-      line-height: var(--body-line-height)
+  // Accent in container variation
+  &.block-call_to_action--accent_background.block-class-in-container
+    background-color: unset
+    .block-content
+      background-color: var(--color-accent)
+      border-radius: var(--radius-a)
+      padding-inline: var(--grid-gutter)
+      @include media-breakpoint-up(desktop)
+        margin-inline: 0
+    .top
+      @include media-breakpoint-up(desktop)
+        padding-left: $spacing-6
+    .block-title
+      text-wrap: balance
+
+  // No variation
+  &.block-call_to_action--no_background
+    .call_to_action,
+    .block-content
+      padding-block: 0 !important
+    .call_to_action
+      .block-title
+        @include media-breakpoint-up(xl)
+          margin-bottom: $spacing-4
+      figure
+        justify-content: flex-end
+        @include media-breakpoint-down(desktop)
+          order: 2
+          margin-block: $spacing-3 0
+        @include media-breakpoint-up(desktop)
+          grid-column: 7/11 !important
+        img
+          width: unset // Avoid force width 100%
+      .description
+        p, a
+          font-size: var(--body-size) !important
+          font-weight: 400 !important
+          line-height: var(--body-line-height)
+    body.full-width &
+      .description,
+      .actions
+        @include media-breakpoint-up(xl)
+          margin-left: $spacing-6

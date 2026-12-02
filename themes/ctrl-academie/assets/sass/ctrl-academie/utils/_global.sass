@@ -1,0 +1,25 @@
+////
+/// Ctrl-academie theme
+/// @file Utils - Titles
+////
+
+@mixin title-arrow($size: 31, $gap: 12)
+  display: flex
+  gap: pxToRem($gap)
+
+  &::before
+    content: ''
+    display: inline-block
+    width: pxToRem($size)
+    height: pxToRem($size)
+    margin-top: pxToRem(12)
+    background: url('/assets/images/arrow.svg') no-repeat center
+    background-size: contain
+    flex-shrink: 0
+    @content
+
+@mixin force-full-width()
+  width: calc(100vw)
+  position: relative
+  left: 50%
+  transform: translateX(-50%)

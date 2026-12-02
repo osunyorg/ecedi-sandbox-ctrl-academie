@@ -1,0 +1,34 @@
+////
+/// Ctrl-academie theme
+/// @file index Utils - Button
+////
+
+%button-accent
+  @include button-accent
+  --btn-border: #{$btn-border-width} solid var(--btn-color)
+  --btn-hover-color: #{$color-accent}
+  --btn-hover-background: #{$color-background}
+
+@mixin block-button-icon($icon)
+  a,
+  a[target='blank']
+    &:not(.icon)
+      @include button-icon($icon)
+      gap: 0
+      min-width: unset
+      &:after
+        margin-left: 0.5rem
+        font-size: 1em
+
+/// Make all area clickable
+/// To exclude link(s) from clickable area, add "position: relative" to it
+%all-click 
+  position: relative
+  a::before 
+    content: ''
+    position: absolute
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
+    z-index: 1

@@ -1,0 +1,37 @@
+////
+/// Ctrl-academie theme
+/// @file Block - Base.
+////
+
+.block
+  .block-title
+    @include h2
+    color: var(--color-accent)
+
+  &.block-class-button-linkedin
+    @include block-button-icon(linkedin-fill)
+  &.block-class-button-contact
+    @include block-button-icon(mail-fill)
+
+  &.block-class-bg-alt
+    position: relative
+    &::after
+      @include force-full-width
+      content: ''
+      position: absolute
+      top: 0
+      bottom: 0
+      background-color: var(--color-background-alt)
+    & > *,
+    &::before
+      z-index: 2
+      position: relative
+
+    &.block-title
+      margin-block: 0
+      padding-top: var(--heading-margin-top)
+      padding-bottom: var(--heading-margin-bottom)
+
+    .block-title + &
+      margin-block: 0
+      padding-bottom: var(--block-space-y)

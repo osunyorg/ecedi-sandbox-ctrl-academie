@@ -1,0 +1,91 @@
+////
+/// Ctrl-academie theme
+/// @file Block - Definition.
+////
+
+.block-definitions
+  &:not(.block-class-definition-as-tab)
+    @include in-page-without-sidebar
+      .definitions
+        @include media-breakpoint-up(xl)
+          max-width: columns(8)
+          margin-left: auto
+        details
+          .definition-content
+            margin-left: 0
+            padding-left: 0
+            padding-block: $spacing-3 $spacing-4
+
+    details
+      summary
+        padding-block: pxToRem(20)
+        font-weight: 800
+        &[aria-expanded=true]
+          color: var(--color-accent)
+          border-color: currentColor
+
+  &.block-class-definition-as-tab
+    .definitions
+      position: relative
+      @include media-breakpoint-up(xl)
+        max-width: columns(10)
+        margin-inline: auto
+        padding-block: pxToRem(32)
+
+      details
+        &[open]:hover
+          summary::after
+            transform: none
+        &::after
+          content: unset
+      summary
+        position: relative
+        padding-inline: pxToRem(20) pxToRem(16)
+        font-weight: 800
+        z-index: 1
+        @include media-breakpoint-down(desktop)
+          margin-right: $spacing-4
+        @include media-breakpoint-up(desktop)
+          max-width: columns(4.5)
+          min-height: pxToRem(80)
+        &::after
+          content: map-get($icons, arrow-right-line)
+          padding-inline: pxToRem(40)
+          transition: all $default-duration
+          @include media-breakpoint-up(desktop)
+            color: var(--color-background)
+        &[aria-expanded=true]
+          background-color: var(--color-background-alt)
+          color: inherit
+          border-radius: var(--radius-b)
+          &::after
+            padding-inline: pxToRem(80) 0
+            color: inherit
+        &:hover,
+        &:focus-visible
+          color: inherit
+          &::after
+            transform: translateX(1rem)
+
+      .definition-content
+        color: var(--color-background)
+        background-color: var(--color-accent)
+        //padding-block: pxToRem(96) !important
+        padding-inline: $spacing-3
+        border-radius: var(--radius-a)
+        @include media-breakpoint-down(desktop)
+          margin-top: -#{$spacing-3}
+          margin-left: $spacing-3
+          padding-top: $spacing-4 !important
+        @include media-breakpoint-up(desktop)
+          padding-inline: pxToRem(70) !important
+          padding-block: pxToRem(96) !important
+          position: absolute
+          top: 0
+          right: 0
+        @include media-breakpoint-up(xl)
+          padding-left: pxToRem(176) !important
+
+        > *
+          @extend h3
+          max-width: pxToRem(500)

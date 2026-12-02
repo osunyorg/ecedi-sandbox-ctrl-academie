@@ -3,11 +3,64 @@
 /// @file Design-system - Header.
 ////
 
-header
+header#document-header
+  html.is-scrolling-down:not(.has-menu-opened, .has-modal-opened) &
+    @include media-breakpoint-down(desktop)
+      transform: translateY(-#{$header-logo-height})
+    @include media-breakpoint-up(desktop)
+      &:not(:hover, :focus-within)
+        transform: translateY(-#{$header-logo-height-desktop})
+
+  .logo
+    background-color: var(--color-accent)
+    border-radius: var(--radius-a)
+    position: absolute
+    top: 0
+    left: 0
+    img
+      width: 100%
+      height: 100%
+      object-fit: contain
+
   .primary-menu
-    .container
-      padding: 0
+    > .container
+        justify-content: flex-end
+        align-items: flex-start
+
+    .nav-level-1
+      gap: pxToRem(16)
+      @include media-breakpoint-down(desktop)
+        margin-block: pxToRem(32)
+        display: flex
+        flex-direction: column
+      & > li:not(:last-child)
+        border-bottom: none
+
+      .menu-class-download
+        a
+          @include button
+          @include button-icon(download-line)
+
+      .menu-class-contact
+        a
+          @include button-reversed
+          @include button-icon(mail-fill)
+          --btn-border: #{$btn-border-width} solid var(--btn-color)
+
+      .menu-class-download,
+      .menu-class-contact
+        a
+          padding: pxToRem(9) pxToRem(16) !important
+          min-width: unset
+
+
+  &:not(.is-sticky)
+    .logo
+      aspect-ratio: 1/1
+
+  &.is-sticky
+    .logo
+      height: pxToRem(60)
+    .header-button,
     .menu
       display: none
-    .header-button
-      display: none !important

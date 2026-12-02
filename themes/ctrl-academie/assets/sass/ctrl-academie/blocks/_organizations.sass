@@ -1,0 +1,27 @@
+////
+/// Ctrl-academie theme
+/// @file Block - Organisations.
+////
+
+.block.block-organizations
+  &.block-organizations--grid,
+  &.block-organizations--carousel
+    .block-content
+      --grid-gutter: 1rem
+      --column-width: calc( (var(--grid-width) - var(--grid-gutter) * 13) / 12) // update for --grid-gutter value change
+
+    .organization
+      &:has(a)
+        @extend %all-click
+        &:hover
+          picture
+            transform: scale(1.1)
+      .media
+        border-radius: var(--radius-b)
+        picture
+          aspect-ratio: 190/100
+          transition: transform $default-duration
+
+  .organization-title
+    &:not(:has(> a))
+      @include visually-hidden
