@@ -17,7 +17,7 @@ params:
     lightbox:
       disabled: true
 
-  image_size:
+  image_sizes:
     _default:
       hero:
         mobile:   400
@@ -26,5 +26,5 @@ params:
     blocks:
       image:
         mobile: 480
-        tablet: 768
-        desktop: 1440
+        tablet: 1080
+        desktop: 1280
