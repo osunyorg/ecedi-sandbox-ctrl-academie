@@ -53,12 +53,10 @@
     &.block-class-animated-background
       animation: background-change 5s infinite
       @keyframes background-change
-        from
+        0%, 100%
           background-color: var(--color-accent)
         50%
           background-color: $color-custom-secondary
-        to
-          background-color: var(--color-accent)
 
   // No-background variation
   &.block-call_to_action--no_background
