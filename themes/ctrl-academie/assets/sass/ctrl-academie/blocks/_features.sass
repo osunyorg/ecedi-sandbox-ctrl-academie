@@ -11,6 +11,7 @@
           display: grid
           gap: pxToRem(110)
           grid-template-columns: 42fr 74fr
+
       .top
         @include in-page-without-sidebar
           width: unset
@@ -18,6 +19,7 @@
           @include in-page-without-sidebar
             position: sticky
             top: 2rem
+
       .features
         @include in-page-without-sidebar
           display: flex
@@ -32,6 +34,7 @@
         display: inline-block
         position: relative
         color: var(--color-accent)
+        margin-right: $spacing-4
         padding: pxToRem(20) pxToRem(30)
         background-color: var(--color-background-alt)
         z-index: 1
@@ -39,14 +42,16 @@
 
     .feature-description
       @extend .rich-text
-      border: 1px solid var(--color-accent)
+      border: 1px solid $color-custom-secondary
       padding: pxToRem(50) pxToRem(30) pxToRem(30)
       border-radius: var(--radius-a)
       margin-top: pxToRem(-30) !important
       margin-left: pxToRem(30)
+
       ul
         display: flex
         flex-wrap: wrap
         gap: pxToRem(6) pxToRem(24)
+
       li
         margin-top: 0 !important

@@ -12,29 +12,41 @@
   &.block-call_to_action--accent_background
     .block-title
       color: inherit
-      font-size: var(--h3-size) !important
-      line-height: var(--h3-line-height) !important
-      &::before
-        content: none
-    .description
-      p
-
-  // Accent in container variation
-  &.block-call_to_action--accent_background.block-class-in-container
-    background-color: unset
     .block-content
-      background-color: var(--color-accent)
-      border-radius: var(--radius-a)
-      padding-inline: var(--grid-gutter)
-      @include media-breakpoint-up(desktop)
+      @include in-page-without-sidebar
         margin-inline: 0
-    .top
-      @include media-breakpoint-up(desktop)
-        padding-left: $spacing-6
-    .block-title
-      text-wrap: balance
+        padding-block: pxToRem(100)
+    .actions
+      justify-content: flex-end
 
-  // No variation
+    // NOT in container variation
+    &:not(.block-class-in-container)
+      .call_to_action.call_to_action--without-image
+        @include media-breakpoint-up(xl)
+          padding-inline: pxToRem(30)
+      .actions
+        align-items: flex-end !important
+
+    // In container variation
+    &.block-class-in-container
+      background-color: unset
+      .top
+        @include media-breakpoint-up(xl)
+          padding-left: 0
+      .block-content
+        background-color: var(--color-accent)
+        border-radius: var(--radius-a)
+        padding-inline: var(--grid-gutter)
+        @include full-page
+          margin-inline: 0
+          padding-block: pxToRem(80)
+      .block-title
+        text-wrap: balance
+        margin-bottom: 0
+      .actions
+        align-items: center !important
+
+  // No-background variation
   &.block-call_to_action--no_background
     .call_to_action,
     .block-content
@@ -51,7 +63,7 @@
         @include media-breakpoint-up(desktop)
           grid-column: 7/11 !important
         img
-          width: unset // Avoid force width 100%
+          width: unset // Avoid forcing width 100%
       .description
         p, a
           font-size: var(--body-size) !important

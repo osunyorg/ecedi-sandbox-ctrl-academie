@@ -4,18 +4,26 @@
 ////
 
 .block.block-key_figures
-  padding-block: $spacing-5
-  background-color: var(--Violet-secondaire, #AD41E2)
-  color: #fff
+  body.full-width &
+    --grid-gutter: #{pxToRem(16)}
+
+    padding-block: $spacing-5
+    background-color: $color-custom-secondary
+    color: var(--color-background)
+
+    // Center if only 2 items
+    .even-items:has(> :nth-child(2):last-child)
+      > :first-child
+        @include media-breakpoint-up(desktop)
+          grid-column: 2
 
   li
     &.with-image
+      // Keep disposition as column
       @include media-breakpoint-down(md)
         display: block
 
   .key-figure-text
-    max-width: pxToRem(250)
-    margin-inline: auto
     text-align: center
     font-weight: 800
     > span
@@ -26,4 +34,3 @@
     margin-bottom: $spacing-2
     @include media-breakpoint-up(md)
       margin-bottom: $spacing-3
-
