@@ -18,6 +18,8 @@
         left: 0
         right: 0
         bottom: $spacing-4
+        @include media-breakpoint-down(desktop)
+          margin-inline: 0
         @include media-breakpoint-up(desktop)
           bottom: 0
 
@@ -26,8 +28,12 @@
         z-index: 1
         @include media-breakpoint-up(desktop)
           text-wrap: balance
-          width: columns(9)
+          width: auto
+          margin-inline: pxToRem(188) 0 // let space for header logo
           padding-bottom: $spacing-4
+        @include media-breakpoint-up(xl)
+          width: columns(9)
+          margin-inline: auto
       h1
         color: var(--color-accent)
         margin-bottom: $spacing-4
@@ -78,7 +84,7 @@
           bottom: 0
         li
           padding: $spacing-1
-          background-color: #AD41E2
+          background-color: $color-custom-secondary
           color: var(--color-background)
           font-size: var(--h6-size)
           font-weight: 500

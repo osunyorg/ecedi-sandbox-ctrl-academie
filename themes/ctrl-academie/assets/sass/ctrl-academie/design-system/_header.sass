@@ -56,7 +56,8 @@ header#document-header
 
   &:not(.is-sticky)
     .logo
-      aspect-ratio: 1/1
+      @include media-breakpoint-up(desktop)
+        aspect-ratio: 1/1
 
   &.is-sticky
     .logo
