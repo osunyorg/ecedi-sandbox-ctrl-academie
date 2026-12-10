@@ -4,14 +4,13 @@
 ////
 
 .hero
-  .container
-    position: relative
-  .content
-    padding: 0
-    .hero-text
-      margin-inline: auto
+  body.page__home &
+    .container
+      position: relative
 
-    body.page__home &
+    .content
+      padding: 0
+
       .hero-image
         width: auto
         position: absolute
@@ -25,6 +24,7 @@
 
       .hero-text
         position: relative
+        margin-inline: auto
         z-index: 1
         @include media-breakpoint-up(desktop)
           text-wrap: balance
@@ -34,11 +34,13 @@
         @include media-breakpoint-up(xl)
           width: columns(9)
           margin-inline: auto
+
       h1
         color: var(--color-accent)
         margin-bottom: $spacing-4
         @include media-breakpoint-up(desktop)
           margin-bottom: $spacing-5
+
       p
         background-color: var(--color-accent)
         color: var(--color-background)
@@ -50,13 +52,11 @@
         line-height: var(--h6-line-height)
         @include media-breakpoint-up(sm)
           width: columns(8)
-
         @include media-breakpoint-up(desktop)
           width: columns(6)
           margin-inline: auto
           padding-inline: $spacing-5 $spacing-6
           padding-bottom: $spacing-3
-
         &:first-of-type
           padding-top: $spacing-3
           @include media-breakpoint-up(desktop)
@@ -65,6 +65,7 @@
           padding-bottom: $spacing-3
           @include media-breakpoint-up(desktop)
             padding-bottom: $spacing-5
+
       ul
         display: flex
         flex-direction: column
@@ -82,6 +83,7 @@
           position: absolute
           right: $spacing-4
           bottom: 0
+
         li
           padding: $spacing-1
           background-color: $color-custom-secondary

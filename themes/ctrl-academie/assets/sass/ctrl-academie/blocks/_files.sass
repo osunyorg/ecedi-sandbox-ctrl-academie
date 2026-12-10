@@ -5,16 +5,19 @@
 
 .block
   &.block-files
+    // If without title : stick to previous block
     &:not(.block-titled)
       margin-top: $spacing-3
       .block:has(+ &)
         margin-bottom: 0
 
-    .files--grid
-      .block-call_to_action--no_background + &
+    // Specific position depending of previous block
+    .block-call_to_action--no_background + &
+      .files--grid
         @include media-breakpoint-up(xl)
           margin-left: $spacing-6
-      .block-features + &
+    .block-features + &
+      .files--grid
         justify-items: end
         > :last-child
           grid-column-end: -1
