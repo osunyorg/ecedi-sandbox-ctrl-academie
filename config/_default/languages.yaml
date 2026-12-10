@@ -9,6 +9,12 @@ fr:
   buildFuture: true
   params:
     contact_details:
+      social_networks:
+        linkedin:
+          label: >-
+            fr.ctrl-academie
+          value: >-
+            https://fr.linkedin.com/company/ctrl-academie/
 
   taxonomies:
     administrator: administrators
