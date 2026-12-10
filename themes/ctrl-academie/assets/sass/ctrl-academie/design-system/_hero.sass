@@ -91,3 +91,19 @@
           font-size: var(--h6-size)
           font-weight: 500
           line-height: 1
+
+      // List animation
+      @for $i from 1 through 12
+        ul:has(>:nth-child(#{$i}))
+          --animation-duration: #{$i}s
+        li:nth-child(#{$i})
+          animation-delay: #{$i}s
+
+      li
+        animation: hero-list-transition var(--animation-duration) infinite ease-out
+
+        @keyframes hero-list-transition
+          0%, 20%, 100%
+            transform: translateX(0)
+          10%
+            transform: translateX(#{pxToRem(20)})

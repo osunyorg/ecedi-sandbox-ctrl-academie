@@ -38,14 +38,13 @@ header#document-header
 
       .menu-class-download
         a
-          @include button
+          @extend %button-default
           @include button-icon(download-line)
 
       .menu-class-contact
         a
-          @include button-reversed
+          @extend %button-reversed
           @include button-icon(mail-fill)
-          --btn-border: #{$btn-border-width} solid var(--btn-color)
 
       .menu-class-download,
       .menu-class-contact

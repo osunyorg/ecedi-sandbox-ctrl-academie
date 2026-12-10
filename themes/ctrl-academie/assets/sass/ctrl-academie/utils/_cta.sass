@@ -3,11 +3,15 @@
 /// @file index Utils - Button
 ////
 
-%button-accent
-  @include button-accent
-  --btn-border: #{$btn-border-width} solid var(--btn-color)
-  --btn-hover-color: #{$color-accent}
-  --btn-hover-background: #{$color-background}
+@mixin button-transition-custom
+  transition: all $button-duration ease
+  &::after
+    transition: all $button-duration ease
+  &:hover
+    --btn-border-radius: 0
+    &::after
+      transform: translateX(#{pxToRem(5)})
+
 
 @mixin block-button-icon($icon)
   a,

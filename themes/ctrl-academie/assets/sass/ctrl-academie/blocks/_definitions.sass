@@ -40,11 +40,6 @@
       details
         @include media-breakpoint-down(desktop)
           margin-bottom: $spacing-2
-        // Remove icon animation
-        &[open]:hover
-          summary::after
-            transform: none
-        // Remove bottom border
         &::after
           content: unset
 
@@ -53,6 +48,7 @@
         padding: pxToRem(20) 0 pxToRem(20) $spacing-3
         font-weight: 800
         border-radius: var(--radius-b)
+        transition: all $default-duration
         z-index: 1
         @include media-breakpoint-down(desktop)
           background-color: var(--color-background-alt)
@@ -71,21 +67,15 @@
             color: var(--color-background) //superposed on .definition-content
             text-align: center
 
-        &[aria-expanded=true]
+        &[aria-expanded=true],
+        &:hover
           background-color: var(--color-background-alt)
           color: inherit
           @include media-breakpoint-up(desktop)
             background-color: var(--color-background-alt)
-          &::after
-            text-align: right
-            color: inherit
-
-        &:hover,
-        &:focus-visible
-          color: inherit
-          &::after
-            @include media-breakpoint-up(desktop)
-              transform: translateX(1rem)
+            &::after
+              transform: translateX(1.5rem)
+              color: inherit
 
       .definition-content
         color: var(--color-background)
