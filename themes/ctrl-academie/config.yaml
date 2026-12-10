@@ -17,6 +17,12 @@ params:
     lightbox:
       disabled: true
 
+  # BLOCKS
+  blocks:
+    organizations:
+      slider:
+        progression: false
+
   image_sizes:
     sections:
       home:
