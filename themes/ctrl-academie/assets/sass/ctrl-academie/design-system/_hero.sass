@@ -92,18 +92,18 @@
           font-weight: 500
           line-height: 1
 
-      // List animation
+      // List animation (max 5s for accessibility)
       @for $i from 1 through 12
         ul:has(>:nth-child(#{$i}))
-          --animation-duration: #{$i}s
+          --animation-duration: #{5 / $i}s
         li:nth-child(#{$i})
-          animation-delay: #{$i}s
+          animation-delay: calc(#{$i} * 0.8 * var(--animation-duration))
 
       li
-        animation: hero-list-transition var(--animation-duration) infinite ease-out
+        animation: hero-list-transition var(--animation-duration) ease-out
 
         @keyframes hero-list-transition
-          0%, 20%, 100%
+          0%, 100%
             transform: translateX(0)
-          10%
+          40%, 60%
             transform: translateX(#{pxToRem(20)})
