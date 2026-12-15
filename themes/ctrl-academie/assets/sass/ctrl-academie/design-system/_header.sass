@@ -23,6 +23,9 @@ header#document-header
       object-fit: contain
 
   .primary-menu
+    //&:has(.menu.is-opened)
+    //  background-color: $color-background
+
     > .container
         justify-content: flex-end
         align-items: flex-start
@@ -52,15 +55,17 @@ header#document-header
           padding: pxToRem(9) pxToRem(16) !important
           min-width: unset
 
-
   &:not(.is-sticky)
     .logo
       @include media-breakpoint-up(desktop)
         aspect-ratio: 1/1
 
   &.is-sticky
+    @include media-breakpoint-up(desktop)
+      background-color: transparent
     .logo
       height: pxToRem(60)
     .header-button,
     .menu
-      display: none
+      @include media-breakpoint-up(desktop)
+        display: none
