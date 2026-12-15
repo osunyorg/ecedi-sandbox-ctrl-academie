@@ -16,6 +16,11 @@ footer#document-footer
     + .container
       padding-block: 0
 
+      @include media-breakpoint-down(desktop)
+        margin-top: $spacing-4
+        > * + *
+          margin-top: $spacing-2
+
   .footer-legals
     margin: 0
 
