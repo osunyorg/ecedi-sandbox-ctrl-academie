@@ -5,6 +5,9 @@
 
 .hero
   body.page__home &
+    @include media-breakpoint-down(sm)
+      margin-bottom: $spacing-4
+
     .container
       position: relative
 
@@ -13,18 +16,22 @@
 
       .hero-image
         width: auto
-        position: absolute
-        left: 0
-        right: 0
-        bottom: $spacing-4
-        @include media-breakpoint-down(desktop)
+        @include media-breakpoint-down(sm)
           margin-inline: 0
-        @include media-breakpoint-up(desktop)
+          picture
+            overflow: hidden
+          img
+            max-width: unset
+        @include media-breakpoint-up(sm)
+          position: absolute
+          left: 0
+          right: 0
           bottom: 0
 
       .hero-text
         position: relative
         margin-inline: auto
+        margin-bottom: $spacing-3
         z-index: 1
         @include media-breakpoint-up(desktop)
           text-wrap: balance
@@ -37,7 +44,7 @@
 
       h1
         color: var(--color-accent)
-        margin-bottom: $spacing-4
+        margin-bottom: $spacing-3
         @include media-breakpoint-up(desktop)
           margin-bottom: $spacing-5
 
@@ -68,21 +75,25 @@
 
       ul
         display: flex
-        flex-direction: column
         justify-content: flex-start
         align-items: flex-start
         gap: 6px
         width: fit-content
-        margin-left: auto
-        @include media-breakpoint-down(desktop)
-          margin-top: pxToRem(-12)
+        @include media-breakpoint-down(sm)
+          flex-wrap: wrap
+          margin-top: $spacing-2
         @include media-breakpoint-up(sm)
+          flex-direction: column
           margin-top: -$spacing-3
           margin-right: $spacing-4
+          margin-left: auto
+        @include media-breakpoint-up(md)
+          margin-right: $spacing-6
         @include media-breakpoint-up(desktop)
           position: absolute
           right: $spacing-4
           bottom: 0
+          margin-right: 0
 
         li
           padding: $spacing-1
@@ -100,7 +111,8 @@
           animation-delay: calc(#{$i} * 0.8 * var(--animation-duration))
 
       li
-        animation: hero-list-transition var(--animation-duration) ease-out
+        @include media-breakpoint-up(desktop)
+          animation: hero-list-transition var(--animation-duration) ease-out
 
         @keyframes hero-list-transition
           0%, 100%
