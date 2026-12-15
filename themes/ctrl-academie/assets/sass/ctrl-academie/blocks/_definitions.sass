@@ -85,7 +85,7 @@
         @include media-breakpoint-down(desktop)
           margin-top: -#{$spacing-3}
           margin-left: $spacing-3
-          padding-top: $spacing-4 !important
+          padding-top: pxToRem(36) !important
         @include media-breakpoint-up(desktop)
           position: absolute
           top: 0
@@ -101,4 +101,6 @@
           padding-block: $spacing-4 !important
 
         > *
-          @extend h3
+          font-weight: 600
+          @include media-breakpoint-up(desktop)
+            @include h3
