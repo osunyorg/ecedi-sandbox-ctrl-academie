@@ -3,7 +3,7 @@ title: Menu principal
 items:
 - title: Découvrir le catalogue
   slug: decouvrir-le-catalogue
-  target: "/media/download/eyJfcmFpbHMiOnsiZGF0YSI6IjE1NzE5ZDZkLWY0NGMtNGExNy1iODM1LTM3Y2ZlZDAzZTI0ZCIsInB1ciI6ImJsb2JfaWQifX0=--46aa5ab1f20c2e01fae812162de62178aa1fa0a8"
+  target: https://ecedi.osuny.org/media/download/eyJfcmFpbHMiOnsiZGF0YSI6IjM0NzQ1NTRlLTBiOTctNDZmNC05ZTQ2LWYxMTkxNmEzZmJiZSIsInB1ciI6ImJsb2JfaWQifX0=--2fd97555ba291cce44c2e092f1e303c41a180333
   kind: url
   new_tab: false
   children: []
