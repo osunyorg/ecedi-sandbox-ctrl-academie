@@ -1,3 +1,6 @@
 [submodule "themes/osuny"]
 	path = themes/osuny
 	url = https://github.com/osunyorg/theme.git
+[submodule "themes/ctrl-academie-theme"]
+	path = themes/ctrl-academie-theme
+	url = https://gitlab.ecedi.fr/osuny/ctrl-academie/ctrl-academie-theme.git
