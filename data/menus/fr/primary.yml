@@ -11,7 +11,7 @@ items:
   html_class: menu-class-download
 - title: Nous contacter
   slug: nous-contacter
-  target: "/todo-contact"
+  target: mailto:formation@ctrla.fr
   kind: url
   new_tab: false
   children: []
